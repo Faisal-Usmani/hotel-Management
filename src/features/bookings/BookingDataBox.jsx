@@ -103,7 +103,7 @@ const Footer = styled.footer`
 
 // A purely presentational component
 function BookingDataBox({ booking }) {
-  const {
+   const {
     created_at,
     startDate,
     endDate,
@@ -115,9 +115,14 @@ function BookingDataBox({ booking }) {
     hasBreakfast,
     observations,
     isPaid,
-    guests: { fullName: guestName, email, country, countryFlag, nationalID },
-    cabins: { name: cabinName },
   } = booking;
+  const guestName = booking.guests?.fullName || "Unknown guest";
+  const email = booking.guests?.email || "";
+  const country = booking.guests?.country || "";
+  const countryFlag = booking.guests?.countryFlag;
+  const nationalID = booking.guests?.nationalID || "N/A";
+
+  const cabinName = booking.cabins?.name || "Unknown cabin";
 
   return (
     <StyledBookingDataBox>

@@ -43,8 +43,8 @@ const Amount = styled.div`
   font-weight: 500;
 `;
 
-function BookingRow({
-  booking: {
+function BookingRow({booking}) {
+  const {
     id: bookingId,
     created_at,
     startDate,
@@ -53,10 +53,11 @@ function BookingRow({
     numGuests,
     totalPrice,
     status,
-    guests: { fullName: guestName, email },
-    cabins: { name: cabinName },
-  },
-}) {
+  } = booking;
+
+  const guestName = booking.guests?.fullName;
+  const email = booking.guests?.email;
+  const cabinName = booking.cabins?.name;
 
   const navigate=useNavigate();
   const {isDeleting,deleteBooking}=useDeleteBooking()

@@ -45,7 +45,7 @@ function CheckinBooking() {
     numNights,
   } = booking;
   
-  const optionalBreakfastPrice=settings.breakfastPrice * numNights * numGuests;
+  const optionalBreakfastPrice=settings?.breakfastPrice * numNights * numGuests;
 
 
 

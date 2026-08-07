@@ -83,7 +83,7 @@ function App() {
           reverseOrder={false}
         />
       </QueryClientProvider>
- </DarkModeProvider>
+    </DarkModeProvider>
    
       </>
 
